@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>?</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Button */
+    #start {
+      padding: 20px 60px;
+      font-size: 30px;
+      font-weight: bold;
+      color: black;
+      background: linear-gradient(45deg, #ff00ff, #8000ff);
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    #start:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #ff00ff;
+    }
+
+    /* Video Animation */
+    #video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      object-fit: cover;
+      transform: translate(-50%, -50%);
+      transition: width 2s ease-in-out, height 2s ease-in-out;
+      display: none;
+    }
+
+    /* Volles Video nach Animation */
+    #video.fullscreen {
+      width: 100vw;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Startbildschirm -->
+  <button id="start">TRUST ME</button>
+
+  <!-- Video -->
+  <video id="video" loop>
+    <source src="SnapTik.Net_7566415654966889761.mp4" type="video/mp4">
+  </video>
+
+  <script>
+    const start = document.getElementById("start");
+    const video = document.getElementById("video");
+
+    start.addEventListener("click", () => {
+      // Button ausblenden
+      start.style.display = "none";
+
+      // Video sichtbar machen
+      video.style.display = "block";
+
+      // Kleine Verzögerung, damit Transition greift
+      setTimeout(() => {
+        video.classList.add("fullscreen");
+      }, 50);
+
+      // Video sofort abspielen während es wächst
+      video.play();
+
+      // Vollbild versuchen
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen();
+      } else if (document.documentElement.webkitRequestFullscreen) {
+        document.documentElement.webkitRequestFullscreen();
+      } else if (document.documentElement.msRequestFullscreen) {
+        document.documentElement.msRequestFullscreen();
+      }
+    });
+  </script>
+
+</body>
+</html>
